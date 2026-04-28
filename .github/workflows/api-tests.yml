@@ -1,0 +1,29 @@
+name: API Tests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Start API
+        run: npm start &
+
+      - name: Wait for API to be ready
+        run: |
+          until curl -sf http://localhost:3000/health; do
+            sleep 1
+          done
+
+      - name: Run tests
+        run: npm test
