@@ -1,0 +1,7 @@
+spec: 'test/pathCoverage/**/*.test.js'
+reporter: mochawesome
+reporter-options:
+  reportDir: mochawesome-report
+  reportFilename: report
+timeout: 10000
+exit: true
